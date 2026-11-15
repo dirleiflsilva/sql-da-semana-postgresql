@@ -33,6 +33,7 @@ Se precisar preparar o PostgreSQL antes de começar, consulte:
 | 14 | Window Frames: saldos e movimentações acumuladas | [episodios/14-window-frames](episodios/14-window-frames/) | [SQL da Semana 14](https://dfls.eti.br/posts/sql-da-semana-14-window-frames-saldos-movimentacoes-acumuladas/) |
 | 15 | Exclusão lógica e filial: modelo inspirado no Protheus | [episodios/15-exclusao-logica-filial](episodios/15-exclusao-logica-filial/) | [SQL da Semana 15](https://dfls.eti.br/posts/sql-da-semana-15-exclusao-logica-filial-modelo-protheus/) |
 | 16 | Recursive CTE: estrutura de produtos e detecção de ciclos | [episodios/16-recursive-cte-estrutura-produtos](episodios/16-recursive-cte-estrutura-produtos/) | [SQL da Semana 16](https://dfls.eti.br/posts/sql-da-semana-16-recursive-cte-estrutura-produtos/) |
+| 17 | `EXPLAIN`: começando a ler planos de execução | [episodios/17-explain-planos-execucao](episodios/17-explain-planos-execucao/) | Previsto para 20/11/2026 |
 
 > **Episódio 08:** foi baseado no laboratório [02 — Database Initialization, do PostgreSQL Reliability Lab](https://github.com/dirleiflsilva/postgresql-reliability-lab/tree/main/labs/02-database-initialization). O material prático desse episódio está naquele repositório.
 
@@ -58,6 +59,8 @@ Dentro do `psql`, siga o roteiro do `README.md` do episódio desejado. Nos epis�
 \i /sql-da-semana/05-cte/02-dados.sql
 \i /sql-da-semana/05-cte/03-consultas.sql
 ```
+
+No episódio 17, execute os cinco arquivos na mesma conexão: `01-tabelas.sql` abre uma transação e `05-validacao.sql` encerra com `ROLLBACK`, removendo os objetos do exercício. Consulte o roteiro do episódio antes de começar.
 
 Use `\q` para sair do `psql`.
 

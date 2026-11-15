@@ -1,0 +1,249 @@
+                                                       version
+----------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.14 (Debian 16.14-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+(1 row)
+
+ shared_buffers
+----------------
+ 128MB
+(1 row)
+
+ random_page_cost
+------------------
+ 4
+(1 row)
+
+ seq_page_cost
+---------------
+ 1
+(1 row)
+
+ work_mem
+----------
+ 4MB
+(1 row)
+
+ max_parallel_workers_per_gather
+---------------------------------
+ 2
+(1 row)
+
+BEGIN
+CREATE SCHEMA
+CREATE TABLE
+INSERT 0 100000
+ANALYZE
+ situacao | quantidade
+----------+------------
+ aprovado |      99900
+ pendente |        100
+(2 rows)
+
+                            QUERY PLAN
+------------------------------------------------------------------
+ Sort  (cost=1890.32..1890.57 rows=100 width=9)
+   Sort Key: pedido_id
+   ->  Seq Scan on pedidos  (cost=0.00..1887.00 rows=100 width=9)
+         Filter: (situacao = 'pendente'::text)
+(4 rows)
+
+                                                  QUERY PLAN
+--------------------------------------------------------------------------------------------------------------
+ Sort  (cost=1890.32..1890.57 rows=100 width=9) (actual time=5.766..5.769 rows=100 loops=1)
+   Sort Key: pedido_id
+   Sort Method: quicksort  Memory: 28kB
+   Buffers: shared hit=637
+   ->  Seq Scan on pedidos  (cost=0.00..1887.00 rows=100 width=9) (actual time=0.087..5.755 rows=100 loops=1)
+         Filter: (situacao = 'pendente'::text)
+         Rows Removed by Filter: 99900
+         Buffers: shared hit=637
+ Planning Time: 0.055 ms
+ Execution Time: 5.777 ms
+(10 rows)
+
+                                                  QUERY PLAN
+--------------------------------------------------------------------------------------------------------------
+ Sort  (cost=1890.32..1890.57 rows=100 width=9) (actual time=5.880..5.884 rows=100 loops=1)
+   Sort Key: pedido_id
+   Sort Method: quicksort  Memory: 28kB
+   Buffers: shared hit=637
+   ->  Seq Scan on pedidos  (cost=0.00..1887.00 rows=100 width=9) (actual time=0.100..5.870 rows=100 loops=1)
+         Filter: (situacao = 'pendente'::text)
+         Rows Removed by Filter: 99900
+         Buffers: shared hit=637
+ Planning Time: 0.027 ms
+ Execution Time: 5.892 ms
+(10 rows)
+
+SELECT 1
+CREATE INDEX
+                                                               QUERY PLAN
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=14.64..14.89 rows=100 width=9) (actual time=0.154..0.158 rows=100 loops=1)
+   Sort Key: pedido_id
+   Sort Method: quicksort  Memory: 28kB
+   Buffers: shared hit=100 read=2
+   ->  Index Scan using pedidos_situacao_idx on pedidos  (cost=0.29..11.32 rows=100 width=9) (actual time=0.019..0.144 rows=100 loops=1)
+         Index Cond: (situacao = 'pendente'::text)
+         Buffers: shared hit=100 read=2
+ Planning:
+   Buffers: shared hit=5 read=1
+ Planning Time: 0.103 ms
+ Execution Time: 0.168 ms
+(11 rows)
+
+                                                               QUERY PLAN
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=14.64..14.89 rows=100 width=9) (actual time=0.053..0.056 rows=100 loops=1)
+   Sort Key: pedido_id
+   Sort Method: quicksort  Memory: 28kB
+   Buffers: shared hit=102
+   ->  Index Scan using pedidos_situacao_idx on pedidos  (cost=0.29..11.32 rows=100 width=9) (actual time=0.006..0.043 rows=100 loops=1)
+         Index Cond: (situacao = 'pendente'::text)
+         Buffers: shared hit=102
+ Planning Time: 0.030 ms
+ Execution Time: 0.065 ms
+(9 rows)
+
+                                                            QUERY PLAN
+----------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using pedidos_pkey on pedidos  (cost=0.29..3494.29 rows=99900 width=9) (actual time=0.007..17.291 rows=99900 loops=1)
+   Filter: (situacao = 'aprovado'::text)
+   Rows Removed by Filter: 100
+   Buffers: shared hit=912
+ Planning Time: 0.025 ms
+ Execution Time: 20.105 ms
+(6 rows)
+
+ pedido_id | valor_total
+-----------+-------------
+      1000 |       10.00
+      2000 |       10.00
+      3000 |       10.00
+      4000 |       10.00
+      5000 |       10.00
+      6000 |       10.00
+      7000 |       10.00
+      8000 |       10.00
+      9000 |       10.00
+     10000 |       10.00
+     11000 |       10.00
+     12000 |       10.00
+     13000 |       10.00
+     14000 |       10.00
+     15000 |       10.00
+     16000 |       10.00
+     17000 |       10.00
+     18000 |       10.00
+     19000 |       10.00
+     20000 |       10.00
+     21000 |       10.00
+     22000 |       10.00
+     23000 |       10.00
+     24000 |       10.00
+     25000 |       10.00
+     26000 |       10.00
+     27000 |       10.00
+     28000 |       10.00
+     29000 |       10.00
+     30000 |       10.00
+     31000 |       10.00
+     32000 |       10.00
+     33000 |       10.00
+     34000 |       10.00
+     35000 |       10.00
+     36000 |       10.00
+     37000 |       10.00
+     38000 |       10.00
+     39000 |       10.00
+     40000 |       10.00
+     41000 |       10.00
+     42000 |       10.00
+     43000 |       10.00
+     44000 |       10.00
+     45000 |       10.00
+     46000 |       10.00
+     47000 |       10.00
+     48000 |       10.00
+     49000 |       10.00
+     50000 |       10.00
+     51000 |       10.00
+     52000 |       10.00
+     53000 |       10.00
+     54000 |       10.00
+     55000 |       10.00
+     56000 |       10.00
+     57000 |       10.00
+     58000 |       10.00
+     59000 |       10.00
+     60000 |       10.00
+     61000 |       10.00
+     62000 |       10.00
+     63000 |       10.00
+     64000 |       10.00
+     65000 |       10.00
+     66000 |       10.00
+     67000 |       10.00
+     68000 |       10.00
+     69000 |       10.00
+     70000 |       10.00
+     71000 |       10.00
+     72000 |       10.00
+     73000 |       10.00
+     74000 |       10.00
+     75000 |       10.00
+     76000 |       10.00
+     77000 |       10.00
+     78000 |       10.00
+     79000 |       10.00
+     80000 |       10.00
+     81000 |       10.00
+     82000 |       10.00
+     83000 |       10.00
+     84000 |       10.00
+     85000 |       10.00
+     86000 |       10.00
+     87000 |       10.00
+     88000 |       10.00
+     89000 |       10.00
+     90000 |       10.00
+     91000 |       10.00
+     92000 |       10.00
+     93000 |       10.00
+     94000 |       10.00
+     95000 |       10.00
+     96000 |       10.00
+     97000 |       10.00
+     98000 |       10.00
+     99000 |       10.00
+    100000 |       10.00
+(100 rows)
+
+SAVEPOINT
+DROP INDEX
+CREATE INDEX
+                                                                QUERY PLAN
+-------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using pedidos_situacao_pedido_idx on pedidos  (cost=0.42..171.89 rows=100 width=9) (actual time=0.025..0.126 rows=100 loops=1)
+   Index Cond: (situacao = 'pendente'::text)
+   Buffers: shared hit=100 read=4
+ Planning:
+   Buffers: shared hit=5 read=1
+ Planning Time: 0.093 ms
+ Execution Time: 0.170 ms
+(7 rows)
+
+DO
+psql:/sql-da-semana/17-explain-planos-execucao/04-exercicio.sql:32: NOTICE:  OK: índice composto preserva resultado e ordenação
+ROLLBACK
+RELEASE
+psql:/sql-da-semana/17-explain-planos-execucao/05-validacao.sql:58: NOTICE:  OK: massa completa de 100.000 pedidos
+psql:/sql-da-semana/17-explain-planos-execucao/05-validacao.sql:58: NOTICE:  OK: 100 pendentes e 99.900 aprovados
+psql:/sql-da-semana/17-explain-planos-execucao/05-validacao.sql:58: NOTICE:  OK: mesmos 100 pedidos, valores e ordem antes/depois do índice
+psql:/sql-da-semana/17-explain-planos-execucao/05-validacao.sql:58: NOTICE:  OK: desafio revertido e índice simples restaurado
+psql:/sql-da-semana/17-explain-planos-execucao/05-validacao.sql:58: NOTICE:  OK: plano executado entrega 100 linhas em um loop
+DO
+ROLLBACK
+psql:/sql-da-semana/17-explain-planos-execucao/05-validacao.sql:71: NOTICE:  OK: ROLLBACK removeu o schema do episódio
+psql:/sql-da-semana/17-explain-planos-execucao/05-validacao.sql:71: NOTICE:  Validação do episódio 17 concluída com sucesso.
+DO
