@@ -4,7 +4,7 @@
 
 Ler a árvore de um plano, distinguir custo de tempo e comparar linhas estimadas e reais, filtros, buffers e alternativas de acesso antes e depois de criar um índice.
 
-O laboratório acompanha o artigo **SQL da Semana 17 — EXPLAIN: começando a ler planos de execução**, previsto para **20/11/2026**, com slug `sql-da-semana-17-explain-planos-execucao`. Na implementação do laboratório, o artigo ainda é um rascunho local com planos ilustrativos; os planos reais deste laboratório estão em [planos-observados.txt](planos-observados.txt).
+O laboratório acompanha o artigo [SQL da Semana 17 — EXPLAIN: começando a ler planos de execução](https://dfls.eti.br/posts/sql-da-semana-17-explain-planos-execucao/), publicado em **20/11/2026**. Os planos reais deste laboratório estão em [planos-observados.txt](planos-observados.txt).
 
 Os dados são sintéticos, em tabela própria no schema `sql_semana_17`, sem dependência de ERP. São 100.000 pedidos: 99.900 aprovados e 100 pendentes, com IDs múltiplos de mil, todos no valor de `10.00`. Os pendentes estão espalhados entre os demais pedidos. Não é um benchmark nem uma recomendação de índice para produção.
 
