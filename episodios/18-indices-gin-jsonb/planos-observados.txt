@@ -1,0 +1,308 @@
+Timing is on.
+                                                       version                                                        
+----------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.14 (Debian 16.14-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+(1 row)
+
+ shared_buffers 
+----------------
+ 128MB
+(1 row)
+
+ random_page_cost 
+------------------
+ 4
+(1 row)
+
+ seq_page_cost 
+---------------
+ 1
+(1 row)
+
+ work_mem 
+----------
+ 4MB
+(1 row)
+
+ max_parallel_workers_per_gather 
+---------------------------------
+ 2
+(1 row)
+
+ default_statistics_target 
+---------------------------
+ 100
+(1 row)
+
+ gin_pending_list_limit 
+------------------------
+ 4MB
+(1 row)
+
+Time: 12.134 ms
+BEGIN
+Time: 0.126 ms
+CREATE SCHEMA
+Time: 2.583 ms
+CREATE TABLE
+Time: 40.110 ms
+INSERT 0 100000
+Time: 482.945 ms
+ANALYZE
+Time: 319.568 ms
+ total  | com_cancelamento | autorizados 
+--------+------------------+-------------
+ 100000 |              100 |       99900
+(1 row)
+
+Time: 56.541 ms
+CREATE FUNCTION
+Time: 8.781 ms
+ validar_resultados_18 
+-----------------------
+ 
+(1 row)
+
+Time: 94.126 ms
+psql:/sql-da-semana/18-indices-gin-jsonb/02-dados.sql:64: NOTICE:  OK (sem índice secundário): 100 cancelamentos, 100 cancelados e 99.900 autorizados; IDs conferidos
+                                                QUERY PLAN                                                 
+-----------------------------------------------------------------------------------------------------------
+ Seq Scan on documentos  (cost=0.00..3690.00 rows=10 width=4) (actual time=0.372..29.002 rows=100 loops=1)
+   Filter: (metadados @> '{"eventos": [{"tipo": "cancelamento"}]}'::jsonb)
+   Rows Removed by Filter: 99900
+   Buffers: shared hit=2440
+ Planning Time: 0.108 ms
+ Execution Time: 29.015 ms
+(6 rows)
+
+Time: 29.361 ms
+                                                QUERY PLAN                                                 
+-----------------------------------------------------------------------------------------------------------
+ Seq Scan on documentos  (cost=0.00..3690.00 rows=10 width=4) (actual time=0.316..29.121 rows=100 loops=1)
+   Filter: (metadados @> '{"eventos": [{"tipo": "cancelamento"}]}'::jsonb)
+   Rows Removed by Filter: 99900
+   Buffers: shared hit=2440
+ Planning Time: 0.081 ms
+ Execution Time: 29.136 ms
+(6 rows)
+
+Time: 29.437 ms
+                                                   QUERY PLAN                                                   
+----------------------------------------------------------------------------------------------------------------
+ Seq Scan on documentos  (cost=0.00..3690.00 rows=99990 width=4) (actual time=0.005..20.828 rows=99900 loops=1)
+   Filter: (metadados @> '{"situacao": "autorizado"}'::jsonb)
+   Rows Removed by Filter: 100
+   Buffers: shared hit=2440
+ Planning Time: 0.086 ms
+ Execution Time: 23.311 ms
+(6 rows)
+
+Time: 23.672 ms
+                                                   QUERY PLAN                                                   
+----------------------------------------------------------------------------------------------------------------
+ Seq Scan on documentos  (cost=0.00..3690.00 rows=99990 width=4) (actual time=0.019..19.785 rows=99900 loops=1)
+   Filter: (metadados @> '{"situacao": "autorizado"}'::jsonb)
+   Rows Removed by Filter: 100
+   Buffers: shared hit=2440
+ Planning Time: 0.059 ms
+ Execution Time: 22.149 ms
+(6 rows)
+
+Time: 22.422 ms
+CREATE INDEX
+Time: 600.573 ms
+                                                               QUERY PLAN                                                                
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on documentos  (cost=43.06..81.27 rows=10 width=4) (actual time=0.604..0.707 rows=100 loops=1)
+   Recheck Cond: (metadados @> '{"eventos": [{"tipo": "cancelamento"}]}'::jsonb)
+   Heap Blocks: exact=100
+   Buffers: shared hit=166
+   ->  Bitmap Index Scan on documentos_metadados_gin_idx  (cost=0.00..43.06 rows=10 width=0) (actual time=0.593..0.593 rows=100 loops=1)
+         Index Cond: (metadados @> '{"eventos": [{"tipo": "cancelamento"}]}'::jsonb)
+         Buffers: shared hit=66
+ Planning:
+   Buffers: shared hit=11
+ Planning Time: 0.117 ms
+ Execution Time: 0.742 ms
+(11 rows)
+
+Time: 1.026 ms
+                                                               QUERY PLAN                                                                
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on documentos  (cost=43.06..81.27 rows=10 width=4) (actual time=0.656..0.737 rows=100 loops=1)
+   Recheck Cond: (metadados @> '{"eventos": [{"tipo": "cancelamento"}]}'::jsonb)
+   Heap Blocks: exact=100
+   Buffers: shared hit=166
+   ->  Bitmap Index Scan on documentos_metadados_gin_idx  (cost=0.00..43.06 rows=10 width=0) (actual time=0.647..0.647 rows=100 loops=1)
+         Index Cond: (metadados @> '{"eventos": [{"tipo": "cancelamento"}]}'::jsonb)
+         Buffers: shared hit=66
+ Planning:
+   Buffers: shared hit=1
+ Planning Time: 0.067 ms
+ Execution Time: 0.760 ms
+(11 rows)
+
+Time: 0.929 ms
+                                                   QUERY PLAN                                                   
+----------------------------------------------------------------------------------------------------------------
+ Seq Scan on documentos  (cost=0.00..3690.00 rows=99990 width=4) (actual time=0.004..21.233 rows=99900 loops=1)
+   Filter: (metadados @> '{"situacao": "autorizado"}'::jsonb)
+   Rows Removed by Filter: 100
+   Buffers: shared hit=2440
+ Planning:
+   Buffers: shared hit=1
+ Planning Time: 0.048 ms
+ Execution Time: 23.758 ms
+(8 rows)
+
+Time: 23.910 ms
+                                                   QUERY PLAN                                                   
+----------------------------------------------------------------------------------------------------------------
+ Seq Scan on documentos  (cost=0.00..3690.00 rows=99990 width=4) (actual time=0.005..20.482 rows=99900 loops=1)
+   Filter: (metadados @> '{"situacao": "autorizado"}'::jsonb)
+   Rows Removed by Filter: 100
+   Buffers: shared hit=2440
+ Planning:
+   Buffers: shared hit=1
+ Planning Time: 0.100 ms
+ Execution Time: 22.935 ms
+(8 rows)
+
+Time: 23.150 ms
+ tamanho_gin 
+-------------
+ 8408 kB
+(1 row)
+
+Time: 3.500 ms
+ validar_resultados_18 
+-----------------------
+ 
+(1 row)
+
+Time: 74.281 ms
+psql:/sql-da-semana/18-indices-gin-jsonb/03-consultas.sql:56: NOTICE:  OK (GIN jsonb_ops): 100 cancelamentos, 100 cancelados e 99.900 autorizados; IDs conferidos
+DROP INDEX
+Time: 4.209 ms
+CREATE INDEX
+Time: 208.674 ms
+                                                                  QUERY PLAN                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on documentos  (cost=17.14..55.34 rows=10 width=4) (actual time=0.023..0.149 rows=100 loops=1)
+   Recheck Cond: (metadados @> '{"eventos": [{"tipo": "cancelamento"}]}'::jsonb)
+   Heap Blocks: exact=100
+   Buffers: shared hit=104
+   ->  Bitmap Index Scan on documentos_metadados_path_gin_idx  (cost=0.00..17.14 rows=10 width=0) (actual time=0.010..0.011 rows=100 loops=1)
+         Index Cond: (metadados @> '{"eventos": [{"tipo": "cancelamento"}]}'::jsonb)
+         Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=11
+ Planning Time: 0.129 ms
+ Execution Time: 0.163 ms
+(11 rows)
+
+Time: 0.504 ms
+                                                                  QUERY PLAN                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on documentos  (cost=17.14..55.34 rows=10 width=4) (actual time=0.038..0.135 rows=100 loops=1)
+   Recheck Cond: (metadados @> '{"eventos": [{"tipo": "cancelamento"}]}'::jsonb)
+   Heap Blocks: exact=100
+   Buffers: shared hit=104
+   ->  Bitmap Index Scan on documentos_metadados_path_gin_idx  (cost=0.00..17.14 rows=10 width=0) (actual time=0.028..0.029 rows=100 loops=1)
+         Index Cond: (metadados @> '{"eventos": [{"tipo": "cancelamento"}]}'::jsonb)
+         Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=1
+ Planning Time: 0.058 ms
+ Execution Time: 0.144 ms
+(11 rows)
+
+Time: 0.321 ms
+ tamanho_gin_path 
+------------------
+ 5976 kB
+(1 row)
+
+Time: 0.142 ms
+ validar_resultados_18 
+-----------------------
+ 
+(1 row)
+
+Time: 59.112 ms
+psql:/sql-da-semana/18-indices-gin-jsonb/04-exercicio.sql:28: NOTICE:  OK (GIN jsonb_path_ops): 100 cancelamentos, 100 cancelados e 99.900 autorizados; IDs conferidos
+                                                 QUERY PLAN                                                 
+------------------------------------------------------------------------------------------------------------
+ Seq Scan on documentos  (cost=0.00..3940.00 rows=500 width=4) (actual time=0.191..11.791 rows=100 loops=1)
+   Filter: ((metadados ->> 'situacao'::text) = 'cancelado'::text)
+   Rows Removed by Filter: 99900
+   Buffers: shared hit=2440
+ Planning Time: 0.029 ms
+ Execution Time: 11.801 ms
+(6 rows)
+
+Time: 12.018 ms
+                                                 QUERY PLAN                                                 
+------------------------------------------------------------------------------------------------------------
+ Seq Scan on documentos  (cost=0.00..3940.00 rows=500 width=4) (actual time=0.203..12.640 rows=100 loops=1)
+   Filter: ((metadados ->> 'situacao'::text) = 'cancelado'::text)
+   Rows Removed by Filter: 99900
+   Buffers: shared hit=2440
+ Planning Time: 0.017 ms
+ Execution Time: 12.649 ms
+(6 rows)
+
+Time: 12.882 ms
+DROP INDEX
+Time: 0.221 ms
+CREATE INDEX
+Time: 48.207 ms
+ANALYZE
+Time: 301.120 ms
+                                                                  QUERY PLAN                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using documentos_situacao_btree_idx on documentos  (cost=0.29..13.26 rows=97 width=4) (actual time=0.018..0.097 rows=100 loops=1)
+   Index Cond: ((metadados ->> 'situacao'::text) = 'cancelado'::text)
+   Buffers: shared hit=100 read=2
+ Planning:
+   Buffers: shared hit=8 read=1
+ Planning Time: 0.139 ms
+ Execution Time: 0.109 ms
+(7 rows)
+
+Time: 0.447 ms
+                                                                  QUERY PLAN                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using documentos_situacao_btree_idx on documentos  (cost=0.29..13.26 rows=97 width=4) (actual time=0.004..0.041 rows=100 loops=1)
+   Index Cond: ((metadados ->> 'situacao'::text) = 'cancelado'::text)
+   Buffers: shared hit=102
+ Planning Time: 0.033 ms
+ Execution Time: 0.076 ms
+(5 rows)
+
+Time: 0.235 ms
+ tamanho_btree 
+---------------
+ 704 kB
+(1 row)
+
+Time: 0.130 ms
+psql:/sql-da-semana/18-indices-gin-jsonb/04-exercicio.sql:63: NOTICE:  OK (B-tree por expressão): 100 cancelamentos, 100 cancelados e 99.900 autorizados; IDs conferidos
+ validar_resultados_18 
+-----------------------
+ 
+(1 row)
+
+Time: 75.781 ms
+psql:/sql-da-semana/18-indices-gin-jsonb/05-validacao.sql:53: NOTICE:  OK: massa completa de 100.000 documentos
+psql:/sql-da-semana/18-indices-gin-jsonb/05-validacao.sql:53: NOTICE:  OK (validação final): 100 cancelamentos, 100 cancelados e 99.900 autorizados; IDs conferidos
+psql:/sql-da-semana/18-indices-gin-jsonb/05-validacao.sql:53: NOTICE:  OK: apenas o B-tree por expressão permanece como índice secundário
+psql:/sql-da-semana/18-indices-gin-jsonb/05-validacao.sql:53: NOTICE:  OK: plano executado entrega 100 linhas em um loop
+DO
+Time: 705.732 ms
+ROLLBACK
+Time: 5.863 ms
+DO
+Time: 0.280 ms
+psql:/sql-da-semana/18-indices-gin-jsonb/05-validacao.sql:66: NOTICE:  OK: ROLLBACK removeu o schema do episódio
+psql:/sql-da-semana/18-indices-gin-jsonb/05-validacao.sql:66: NOTICE:  Validação do episódio 18 concluída com sucesso.
