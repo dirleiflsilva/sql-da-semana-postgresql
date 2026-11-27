@@ -4,7 +4,7 @@
 
 Comparar filtros de contenção em JSONB antes e depois de criar GIN, substituir `jsonb_ops` por `jsonb_path_ops` e investigar um B-tree por expressão para igualdade sobre um texto extraído do documento.
 
-Os planos reais da execução local estão em [planos-observados.txt](planos-observados.txt).
+O laboratório acompanha o artigo [SQL da Semana 18 — Índices GIN: quando fazem sentido em JSONB](https://dfls.eti.br/posts/sql-da-semana-18-indices-gin-jsonb/). Os planos reais da execução local estão em [planos-observados.txt](planos-observados.txt).
 
 São 100.000 documentos sintéticos em uma tabela própria no schema `sql_semana_18`. Há 100 documentos com evento de cancelamento e situação `cancelado`, cujos IDs são múltiplos de mil; os outros 99.900 têm situação `autorizado`. A associação entre situação e evento foi criada para o exercício. O modelo não reproduz leiaute fiscal oficial nem acessa tabelas do Protheus.
 
