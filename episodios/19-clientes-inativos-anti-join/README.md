@@ -4,7 +4,7 @@
 
 Resolver o desafio de encontrar clientes sem compras concluídas em uma janela usando `NOT EXISTS` e `LEFT JOIN ... IS NULL`. Comparar os resultados com `NOT IN` diante de um identificador nulo, conferir os limites temporais e experimentar quatro variações da regra.
 
-O laboratório acompanha o post **SQL da Semana #19 — Desafio SQL: encontrar clientes inativos com anti-join**, em preparação para 03/12/2026. O registro da execução está em [validacao-observada.txt](validacao-observada.txt).
+O laboratório acompanha o post [SQL da Semana #19 — Desafio SQL: encontrar clientes inativos com anti-join](https://dfls.eti.br/posts/sql-da-semana-19-clientes-inativos-anti-join/), publicado em 03/12/2026. O registro da execução está em [validacao-observada.txt](validacao-observada.txt).
 
 ## Regra do desafio
 
