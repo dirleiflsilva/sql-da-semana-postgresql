@@ -1,0 +1,204 @@
+                                                       version                                                        
+----------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.14 (Debian 16.14-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+(1 row)
+
+BEGIN
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+INSERT 0 9
+INSERT 0 11
+ANALYZE
+ANALYZE
+CREATE VIEW
+ cliente_id |   nome   
+------------+----------
+          1 | Aurora
+          3 | Cedro
+          4 | Delta
+          7 | Girassol
+(4 rows)
+
+CREATE VIEW
+ cliente_id |   nome   
+------------+----------
+          1 | Aurora
+          3 | Cedro
+          4 | Delta
+          7 | Girassol
+(4 rows)
+
+CREATE VIEW
+ cliente_id | nome 
+------------+------
+(0 rows)
+
+CREATE VIEW
+ cliente_id |   nome   
+------------+----------
+          1 | Aurora
+          3 | Cedro
+          4 | Delta
+          7 | Girassol
+(4 rows)
+
+CREATE INDEX
+ANALYZE
+ANALYZE
+                                                                                               QUERY PLAN                                                                                                
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=2.46..2.47 rows=2 width=11) (actual time=0.026..0.027 rows=4 loops=1)
+   Sort Key: c.cliente_id
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=2
+   ->  Hash Right Anti Join  (cost=1.19..2.45 rows=2 width=11) (actual time=0.023..0.024 rows=4 loops=1)
+         Hash Cond: (p.cliente_id = c.cliente_id)
+         Buffers: shared hit=2
+         ->  Seq Scan on pedidos p  (cost=0.00..1.19 rows=7 width=4) (actual time=0.001..0.003 rows=6 loops=1)
+               Filter: ((realizado_em >= '2026-09-01 00:00:00'::timestamp without time zone) AND (realizado_em < '2026-12-01 00:00:00'::timestamp without time zone) AND (situacao = 'concluido'::text))
+               Rows Removed by Filter: 5
+               Buffers: shared hit=1
+         ->  Hash  (cost=1.11..1.11 rows=6 width=11) (actual time=0.008..0.008 rows=7 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 9kB
+               Buffers: shared hit=1
+               ->  Seq Scan on clientes c  (cost=0.00..1.11 rows=6 width=11) (actual time=0.004..0.005 rows=7 loops=1)
+                     Filter: (cadastrado_em < '2026-09-01 00:00:00'::timestamp without time zone)
+                     Rows Removed by Filter: 2
+                     Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=36 read=3
+ Planning Time: 0.193 ms
+ Execution Time: 0.041 ms
+(22 rows)
+
+                                                                                               QUERY PLAN                                                                                                
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=2.42..2.42 rows=1 width=11) (actual time=0.016..0.017 rows=4 loops=1)
+   Sort Key: c.cliente_id
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=2
+   ->  Hash Right Join  (cost=1.19..2.41 rows=1 width=11) (actual time=0.013..0.014 rows=4 loops=1)
+         Hash Cond: (p.cliente_id = c.cliente_id)
+         Filter: (p.pedido_id IS NULL)
+         Rows Removed by Filter: 4
+         Buffers: shared hit=2
+         ->  Seq Scan on pedidos p  (cost=0.00..1.19 rows=7 width=8) (actual time=0.002..0.004 rows=6 loops=1)
+               Filter: ((realizado_em >= '2026-09-01 00:00:00'::timestamp without time zone) AND (realizado_em < '2026-12-01 00:00:00'::timestamp without time zone) AND (situacao = 'concluido'::text))
+               Rows Removed by Filter: 5
+               Buffers: shared hit=1
+         ->  Hash  (cost=1.11..1.11 rows=6 width=11) (actual time=0.005..0.006 rows=7 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 9kB
+               Buffers: shared hit=1
+               ->  Seq Scan on clientes c  (cost=0.00..1.11 rows=6 width=11) (actual time=0.003..0.004 rows=7 loops=1)
+                     Filter: (cadastrado_em < '2026-09-01 00:00:00'::timestamp without time zone)
+                     Rows Removed by Filter: 2
+                     Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=11
+ Planning Time: 0.101 ms
+ Execution Time: 0.026 ms
+(24 rows)
+
+CREATE VIEW
+ cliente_id |   nome   
+------------+----------
+          1 | Aurora
+          3 | Cedro
+          4 | Delta
+          7 | Girassol
+          9 | Ipê
+(5 rows)
+
+CREATE VIEW
+ cliente_id |   nome   
+------------+----------
+          4 | Delta
+          7 | Girassol
+(2 rows)
+
+CREATE VIEW
+ cliente_id |  nome  
+------------+--------
+          1 | Aurora
+          3 | Cedro
+          4 | Delta
+(3 rows)
+
+CREATE VIEW
+ cliente_id |  nome  
+------------+--------
+          1 | Aurora
+(1 row)
+
+psql:/sql-da-semana/19-clientes-inativos-anti-join/05-validacao.sql:24: NOTICE:  OK: massa completa de clientes
+DO
+psql:/sql-da-semana/19-clientes-inativos-anti-join/05-validacao.sql:50: NOTICE:  OK: massa completa de pedidos
+DO
+CREATE FUNCTION
+ ep19_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/19-clientes-inativos-anti-join/05-validacao.sql:77: NOTICE:  OK: ep19_principal
+psql:/sql-da-semana/19-clientes-inativos-anti-join/05-validacao.sql:78: NOTICE:  OK: ep19_left_join
+ ep19_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/19-clientes-inativos-anti-join/05-validacao.sql:79: NOTICE:  OK: ep19_not_in_com_null
+ ep19_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/19-clientes-inativos-anti-join/05-validacao.sql:80: NOTICE:  OK: ep19_not_in_sem_null
+ ep19_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/19-clientes-inativos-anti-join/05-validacao.sql:81: NOTICE:  OK: ep19_sem_corte_cadastro
+ ep19_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/19-clientes-inativos-anti-join/05-validacao.sql:82: NOTICE:  OK: ep19_qualquer_situacao
+ ep19_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/19-clientes-inativos-anti-join/05-validacao.sql:83: NOTICE:  OK: ep19_limite_inclusivo
+ ep19_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/19-clientes-inativos-anti-join/05-validacao.sql:84: NOTICE:  OK: ep19_com_compra_antiga
+ ep19_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/19-clientes-inativos-anti-join/05-validacao.sql:102: NOTICE:  OK: índice candidato válido nas três colunas
+DO
+SAVEPOINT
+DELETE 1
+psql:/sql-da-semana/19-clientes-inativos-anti-join/05-validacao.sql:117: NOTICE:  OK: retirar NULL restaura NOT IN e preserva NOT EXISTS
+DO
+ROLLBACK
+RELEASE
+SAVEPOINT
+INSERT 0 3
+psql:/sql-da-semana/19-clientes-inativos-anti-join/05-validacao.sql:137: NOTICE:  OK: limites de cadastro no início, na referência e no futuro
+DO
+ROLLBACK
+RELEASE
+ROLLBACK
+psql:/sql-da-semana/19-clientes-inativos-anti-join/05-validacao.sql:160: NOTICE:  OK: ROLLBACK removeu os objetos do exercício
+psql:/sql-da-semana/19-clientes-inativos-anti-join/05-validacao.sql:160: NOTICE:  Validação do episódio 19 concluída com sucesso (14 verificações).
+DO
