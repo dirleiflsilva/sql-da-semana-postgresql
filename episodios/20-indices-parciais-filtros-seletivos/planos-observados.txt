@@ -1,0 +1,325 @@
+                                                       version                                                        
+----------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.14 (Debian 16.14-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+(1 row)
+
+ plan_cache_mode 
+-----------------
+ auto
+(1 row)
+
+ random_page_cost 
+------------------
+ 4
+(1 row)
+
+ work_mem 
+----------
+ 4MB
+(1 row)
+
+ max_parallel_workers_per_gather 
+---------------------------------
+ 2
+(1 row)
+
+BEGIN
+CREATE SCHEMA
+CREATE TABLE
+INSERT 0 100000
+ANALYZE
+ situacao  | quantidade 
+-----------+------------
+ concluida |      99000
+ pendente  |       1000
+(2 rows)
+
+ empresa_id | pendencias 
+------------+------------
+          1 |        100
+          2 |        100
+          3 |        100
+          4 |        100
+          5 |        100
+          6 |        100
+          7 |        100
+          8 |        100
+          9 |        100
+         10 |        100
+(10 rows)
+
+CREATE FUNCTION
+CREATE VIEW
+                                                     QUERY PLAN                                                      
+---------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=2533.18..2533.21 rows=10 width=39) (actual time=5.672..5.674 rows=10 loops=1)
+   Buffers: shared hit=1031
+   ->  Sort  (cost=2533.18..2533.44 rows=101 width=39) (actual time=5.671..5.672 rows=10 loops=1)
+         Sort Key: tarefas.criada_em, tarefas.tarefa_id
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=1031
+         ->  Seq Scan on tarefas  (cost=0.00..2531.00 rows=101 width=39) (actual time=0.005..5.658 rows=100 loops=1)
+               Filter: ((situacao = 'pendente'::text) AND (empresa_id = 3))
+               Rows Removed by Filter: 99900
+               Buffers: shared hit=1031
+ Planning:
+   Buffers: shared hit=18 read=1
+ Planning Time: 0.118 ms
+ Execution Time: 5.683 ms
+(14 rows)
+
+ tarefa_id | empresa_id |      criada_em      |      descricao      
+-----------+------------+---------------------+---------------------
+         3 |          3 | 2026-12-01 00:03:00 | Tarefa sintética 3
+        13 |          3 | 2026-12-01 00:13:00 | Tarefa sintética 13
+        23 |          3 | 2026-12-01 00:23:00 | Tarefa sintética 23
+        33 |          3 | 2026-12-01 00:33:00 | Tarefa sintética 33
+        43 |          3 | 2026-12-01 00:43:00 | Tarefa sintética 43
+        53 |          3 | 2026-12-01 00:53:00 | Tarefa sintética 53
+        63 |          3 | 2026-12-01 01:03:00 | Tarefa sintética 63
+        73 |          3 | 2026-12-01 01:13:00 | Tarefa sintética 73
+        83 |          3 | 2026-12-01 01:23:00 | Tarefa sintética 83
+        93 |          3 | 2026-12-01 01:33:00 | Tarefa sintética 93
+(10 rows)
+
+ ep20_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/20-indices-parciais-filtros-seletivos/03-consultas.sql:8: NOTICE:  OK: resultado ordenado {3,13,23,33,43,53,63,73,83,93}
+CREATE INDEX
+ANALYZE
+                                                                        QUERY PLAN                                                                         
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.28..38.70 rows=10 width=39) (actual time=0.029..0.038 rows=10 loops=1)
+   Buffers: shared hit=1 read=3
+   ->  Index Scan using tarefas_pendentes_empresa_criacao_idx on tarefas  (cost=0.28..403.67 rows=105 width=39) (actual time=0.029..0.036 rows=10 loops=1)
+         Index Cond: (empresa_id = 3)
+         Buffers: shared hit=1 read=3
+ Planning:
+   Buffers: shared hit=17 read=1
+ Planning Time: 0.158 ms
+ Execution Time: 0.062 ms
+(9 rows)
+
+psql:/sql-da-semana/20-indices-parciais-filtros-seletivos/03-consultas.sql:23: NOTICE:  OK: resultado ordenado {3,13,23,33,43,53,63,73,83,93}
+ ep20_conferir 
+---------------
+ 
+(1 row)
+
+                                QUERY PLAN                                
+--------------------------------------------------------------------------
+ Limit  (cost=2495.73..2495.76 rows=10 width=39)
+   ->  Sort  (cost=2495.73..2520.58 rows=9937 width=39)
+         Sort Key: criada_em, tarefa_id
+         ->  Seq Scan on tarefas  (cost=0.00..2281.00 rows=9937 width=39)
+               Filter: (empresa_id = 3)
+(5 rows)
+
+                                           QUERY PLAN                                           
+------------------------------------------------------------------------------------------------
+ Limit  (cost=2743.49..2743.51 rows=10 width=39)
+   ->  Sort  (cost=2743.49..2768.07 rows=9833 width=39)
+         Sort Key: criada_em, tarefa_id
+         ->  Seq Scan on tarefas  (cost=0.00..2531.00 rows=9833 width=39)
+               Filter: ((situacao = ANY ('{pendente,concluida}'::text[])) AND (empresa_id = 3))
+(5 rows)
+
+SET
+PREPARE
+PREPARE
+                                                   QUERY PLAN                                                   
+----------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.28..38.71 rows=10 width=39)
+   ->  Index Scan using tarefas_pendentes_empresa_criacao_idx on tarefas  (cost=0.28..407.66 rows=106 width=39)
+         Index Cond: (empresa_id = $1)
+(3 rows)
+
+                                QUERY PLAN                                
+--------------------------------------------------------------------------
+ Limit  (cost=2639.05..2639.07 rows=10 width=39)
+   ->  Sort  (cost=2639.05..2651.55 rows=5000 width=39)
+         Sort Key: criada_em, tarefa_id
+         ->  Seq Scan on tarefas  (cost=0.00..2531.00 rows=5000 width=39)
+               Filter: ((situacao = $1) AND (empresa_id = $2))
+(5 rows)
+
+psql:/sql-da-semana/20-indices-parciais-filtros-seletivos/03-consultas.sql:57: NOTICE:  OK: resultado ordenado {3,13,23,33,43,53,63,73,83,93}
+ ep20_conferir 
+---------------
+ 
+(1 row)
+
+ ep20_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/20-indices-parciais-filtros-seletivos/03-consultas.sql:59: NOTICE:  OK: resultado ordenado {3,13,23,33,43,53,63,73,83,93}
+psql:/sql-da-semana/20-indices-parciais-filtros-seletivos/03-consultas.sql:61: NOTICE:  OK: resultado ordenado {1003,1013,1023,1033,1043,1053,1063,1073,1083,1093}
+ ep20_conferir 
+---------------
+ 
+(1 row)
+
+SET
+                                                   QUERY PLAN                                                   
+----------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.28..38.70 rows=10 width=39)
+   ->  Index Scan using tarefas_pendentes_empresa_criacao_idx on tarefas  (cost=0.28..403.67 rows=105 width=39)
+         Index Cond: (empresa_id = 3)
+(3 rows)
+
+psql:/sql-da-semana/20-indices-parciais-filtros-seletivos/03-consultas.sql:66: NOTICE:  OK: resultado ordenado {3,13,23,33,43,53,63,73,83,93}
+ ep20_conferir 
+---------------
+ 
+(1 row)
+
+DEALLOCATE
+DEALLOCATE
+SET
+UPDATE 1
+ tarefa_id | empresa_id |      criada_em      |      descricao       
+-----------+------------+---------------------+----------------------
+        13 |          3 | 2026-12-01 00:13:00 | Tarefa sintética 13
+        23 |          3 | 2026-12-01 00:23:00 | Tarefa sintética 23
+        33 |          3 | 2026-12-01 00:33:00 | Tarefa sintética 33
+        43 |          3 | 2026-12-01 00:43:00 | Tarefa sintética 43
+        53 |          3 | 2026-12-01 00:53:00 | Tarefa sintética 53
+        63 |          3 | 2026-12-01 01:03:00 | Tarefa sintética 63
+        73 |          3 | 2026-12-01 01:13:00 | Tarefa sintética 73
+        83 |          3 | 2026-12-01 01:23:00 | Tarefa sintética 83
+        93 |          3 | 2026-12-01 01:33:00 | Tarefa sintética 93
+       103 |          3 | 2026-12-01 01:43:00 | Tarefa sintética 103
+(10 rows)
+
+psql:/sql-da-semana/20-indices-parciais-filtros-seletivos/03-consultas.sql:78: NOTICE:  OK: resultado ordenado {13,23,33,43,53,63,73,83,93,103}
+ ep20_conferir 
+---------------
+ 
+(1 row)
+
+CREATE VIEW
+ tarefa_id | empresa_id |      criada_em      |      descricao      
+-----------+------------+---------------------+---------------------
+         7 |          7 | 2026-12-01 00:07:00 | Tarefa sintética 7
+        17 |          7 | 2026-12-01 00:17:00 | Tarefa sintética 17
+        27 |          7 | 2026-12-01 00:27:00 | Tarefa sintética 27
+        37 |          7 | 2026-12-01 00:37:00 | Tarefa sintética 37
+        47 |          7 | 2026-12-01 00:47:00 | Tarefa sintética 47
+        57 |          7 | 2026-12-01 00:57:00 | Tarefa sintética 57
+        67 |          7 | 2026-12-01 01:07:00 | Tarefa sintética 67
+        77 |          7 | 2026-12-01 01:17:00 | Tarefa sintética 77
+        87 |          7 | 2026-12-01 01:27:00 | Tarefa sintética 87
+        97 |          7 | 2026-12-01 01:37:00 | Tarefa sintética 97
+(10 rows)
+
+                                                                        QUERY PLAN                                                                         
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.28..38.71 rows=10 width=39) (actual time=0.005..0.008 rows=10 loops=1)
+   Buffers: shared hit=4
+   ->  Index Scan using tarefas_pendentes_empresa_criacao_idx on tarefas  (cost=0.28..407.66 rows=106 width=39) (actual time=0.004..0.007 rows=10 loops=1)
+         Index Cond: (empresa_id = 7)
+         Buffers: shared hit=4
+ Planning Time: 0.079 ms
+ Execution Time: 0.034 ms
+(7 rows)
+
+CREATE VIEW
+                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=315.50..315.53 rows=10 width=39) (actual time=0.070..0.072 rows=10 loops=1)
+   Buffers: shared hit=14
+   ->  Sort  (cost=315.50..315.77 rows=105 width=39) (actual time=0.070..0.071 rows=10 loops=1)
+         Sort Key: tarefas.tarefa_id
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=14
+         ->  Bitmap Heap Scan on tarefas  (cost=5.09..313.24 rows=105 width=39) (actual time=0.010..0.056 rows=99 loops=1)
+               Recheck Cond: ((empresa_id = 3) AND (situacao = 'pendente'::text))
+               Heap Blocks: exact=11
+               Buffers: shared hit=14
+               ->  Bitmap Index Scan on tarefas_pendentes_empresa_criacao_idx  (cost=0.00..5.06 rows=105 width=0) (actual time=0.006..0.006 rows=100 loops=1)
+                     Index Cond: (empresa_id = 3)
+                     Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.054 ms
+ Execution Time: 0.087 ms
+(17 rows)
+
+CREATE VIEW
+                                                      QUERY PLAN                                                       
+-----------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=2743.47..2743.49 rows=10 width=39) (actual time=8.369..8.370 rows=10 loops=1)
+   Buffers: shared hit=1031
+   ->  Sort  (cost=2743.47..2768.05 rows=9832 width=39) (actual time=8.369..8.369 rows=10 loops=1)
+         Sort Key: tarefas.criada_em, tarefas.tarefa_id
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=1031
+         ->  Seq Scan on tarefas  (cost=0.00..2531.00 rows=9832 width=39) (actual time=0.092..7.375 rows=9901 loops=1)
+               Filter: ((situacao = 'concluida'::text) AND (empresa_id = 3))
+               Rows Removed by Filter: 90099
+               Buffers: shared hit=1031
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.051 ms
+ Execution Time: 8.377 ms
+(14 rows)
+
+CREATE INDEX
+ANALYZE
+                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..5.05 rows=10 width=39) (actual time=0.021..0.025 rows=10 loops=1)
+   Buffers: shared hit=3 read=3
+   ->  Index Scan using tarefas_concluidas_empresa_criacao_idx on tarefas  (cost=0.42..4460.94 rows=9631 width=39) (actual time=0.020..0.023 rows=10 loops=1)
+         Index Cond: (empresa_id = 3)
+         Buffers: shared hit=3 read=3
+ Planning:
+   Buffers: shared hit=18 read=1
+ Planning Time: 0.205 ms
+ Execution Time: 0.033 ms
+(9 rows)
+
+              indexrelname              | tamanho 
+----------------------------------------+---------
+ tarefas_concluidas_empresa_criacao_idx | 3944 kB
+ tarefas_pendentes_empresa_criacao_idx  | 56 kB
+ tarefas_pkey                           | 2208 kB
+(3 rows)
+
+psql:/sql-da-semana/20-indices-parciais-filtros-seletivos/05-validacao.sql:21: NOTICE:  OK: massa completa e atualização da tarefa 3
+DO
+ ep20_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/20-indices-parciais-filtros-seletivos/05-validacao.sql:25: NOTICE:  OK: resultado ordenado {13,23,33,43,53,63,73,83,93,103}
+ ep20_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/20-indices-parciais-filtros-seletivos/05-validacao.sql:28: NOTICE:  OK: resultado ordenado {7,17,27,37,47,57,67,77,87,97}
+psql:/sql-da-semana/20-indices-parciais-filtros-seletivos/05-validacao.sql:31: NOTICE:  OK: resultado ordenado {13,23,33,43,53,63,73,83,93,103}
+ ep20_conferir 
+---------------
+ 
+(1 row)
+
+ ep20_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/20-indices-parciais-filtros-seletivos/05-validacao.sql:34: NOTICE:  OK: resultado ordenado {3,1003,1013,1023,1033,1043,1053,1063,1073,1083}
+DO
+psql:/sql-da-semana/20-indices-parciais-filtros-seletivos/05-validacao.sql:68: NOTICE:  OK: índices parciais válidos e prepared statements desalocados
+ROLLBACK
+DO
+psql:/sql-da-semana/20-indices-parciais-filtros-seletivos/05-validacao.sql:85: NOTICE:  OK: ROLLBACK removeu os objetos do exercício
+psql:/sql-da-semana/20-indices-parciais-filtros-seletivos/05-validacao.sql:85: NOTICE:  Validação do episódio 20 concluída com sucesso.
