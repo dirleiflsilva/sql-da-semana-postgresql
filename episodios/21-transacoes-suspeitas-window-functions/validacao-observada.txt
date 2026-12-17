@@ -1,0 +1,200 @@
+                                                       version                                                        
+----------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.14 (Debian 16.14-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+(1 row)
+
+BEGIN
+SET
+CREATE SCHEMA
+CREATE TABLE
+INSERT 0 20
+ANALYZE
+CREATE VIEW
+CREATE VIEW
+ transacao_id | conta_id |      ocorrida_em       |  valor  | quantidade_5min | total_5min | repeticao_rapida | concentracao_5min 
+--------------+----------+------------------------+---------+-----------------+------------+------------------+-------------------
+          102 |        1 | 2026-12-17 00:00:00-03 |  100.00 |               2 |     200.00 | t                | f
+          203 |        2 | 2026-12-17 10:05:00-03 | 1100.00 |               3 |    3000.00 | f                | t
+          302 |        3 | 2026-12-17 11:04:00-03 | 1000.00 |               3 |    3000.00 | f                | t
+          303 |        3 | 2026-12-17 11:04:00-03 | 1000.00 |               3 |    3000.00 | t                | t
+          403 |        4 | 2026-12-17 12:01:00-03 |  100.00 |               2 |     200.00 | t                | f
+(5 rows)
+
+ transacao_id | conta_id |          ocorrida_em          |  valor  |   instante_anterior    | valor_anterior | quantidade_5min | total_5min | repeticao_rapida | concentracao_5min 
+--------------+----------+-------------------------------+---------+------------------------+----------------+-----------------+------------+------------------+-------------------
+          101 |        1 | 2026-12-16 23:59:30-03        |  100.00 |                        |                |               1 |     100.00 | f                | f
+          102 |        1 | 2026-12-17 00:00:00-03        |  100.00 | 2026-12-16 23:59:30-03 |         100.00 |               2 |     200.00 | t                | f
+          103 |        1 | 2026-12-17 00:01:01-03        |  100.00 | 2026-12-17 00:00:00-03 |         100.00 |               3 |     300.00 | f                | f
+          201 |        2 | 2026-12-17 10:00:00-03        |  900.00 |                        |                |               1 |     900.00 | f                | f
+          202 |        2 | 2026-12-17 10:02:00-03        | 1000.00 | 2026-12-17 10:00:00-03 |         900.00 |               2 |    1900.00 | f                | f
+          203 |        2 | 2026-12-17 10:05:00-03        | 1100.00 | 2026-12-17 10:02:00-03 |        1000.00 |               3 |    3000.00 | f                | t
+          204 |        2 | 2026-12-17 10:05:00.000001-03 |   50.00 | 2026-12-17 10:05:00-03 |        1100.00 |               3 |    2150.00 | f                | f
+          301 |        3 | 2026-12-17 11:00:00-03        | 1000.00 |                        |                |               1 |    1000.00 | f                | f
+          302 |        3 | 2026-12-17 11:04:00-03        | 1000.00 | 2026-12-17 11:00:00-03 |        1000.00 |               3 |    3000.00 | f                | t
+          303 |        3 | 2026-12-17 11:04:00-03        | 1000.00 | 2026-12-17 11:04:00-03 |        1000.00 |               3 |    3000.00 | t                | t
+          401 |        4 | 2026-12-17 12:00:00-03        |  100.00 |                        |                |               1 |     100.00 | f                | f
+          403 |        4 | 2026-12-17 12:01:00-03        |  100.00 | 2026-12-17 12:00:00-03 |         100.00 |               2 |     200.00 | t                | f
+          404 |        4 | 2026-12-17 12:02:01-03        |  100.00 | 2026-12-17 12:01:00-03 |         100.00 |               3 |     300.00 | f                | f
+          501 |        5 | 2026-12-17 12:00:00-03        | 1000.00 |                        |                |               1 |    1000.00 | f                | f
+          601 |        6 | 2026-12-17 13:00:00-03        |  900.00 |                        |                |               1 |     900.00 | f                | f
+          602 |        6 | 2026-12-17 13:02:00-03        |  900.00 | 2026-12-17 13:00:00-03 |         900.00 |               2 |    1800.00 | f                | f
+          603 |        6 | 2026-12-17 13:04:00-03        |  900.00 | 2026-12-17 13:02:00-03 |         900.00 |               3 |    2700.00 | f                | f
+          701 |        7 | 2026-12-17 23:59:30-03        |   50.00 |                        |                |               1 |      50.00 | f                | f
+(18 rows)
+
+                                                                                                                                                                                                  QUERY PLAN                                                                                                                                                                                                  
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=3.38..3.40 rows=9 width=63) (actual time=0.053..0.054 rows=5 loops=1)
+   Sort Key: indicadores.conta_id, indicadores.ocorrida_em, indicadores.transacao_id
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=1
+   ->  Subquery Scan on indicadores  (cost=1.73..3.23 rows=9 width=63) (actual time=0.023..0.047 rows=5 loops=1)
+         Buffers: shared hit=1
+         ->  Subquery Scan on janelas  (cost=1.73..3.14 rows=9 width=103) (actual time=0.023..0.046 rows=5 loops=1)
+               Filter: ((janelas.ocorrida_em >= '2026-12-17 00:00:00-03'::timestamp with time zone) AND (janelas.ocorrida_em < '2026-12-18 00:00:00-03'::timestamp with time zone) AND (COALESCE(((janelas.valor = janelas.valor_anterior) AND ((janelas.ocorrida_em - janelas.instante_anterior) <= '00:01:00'::interval)), false) OR ((janelas.quantidade_5min >= 3) AND (janelas.total_5min >= 3000.00))))
+               Rows Removed by Filter: 13
+               Buffers: shared hit=1
+               ->  WindowAgg  (cost=1.73..2.54 rows=18 width=101) (actual time=0.020..0.041 rows=18 loops=1)
+                     Buffers: shared hit=1
+                     ->  WindowAgg  (cost=1.73..2.18 rows=18 width=61) (actual time=0.014..0.023 rows=18 loops=1)
+                           Buffers: shared hit=1
+                           ->  Sort  (cost=1.73..1.77 rows=18 width=21) (actual time=0.010..0.011 rows=18 loops=1)
+                                 Sort Key: transacoes.conta_id, transacoes.ocorrida_em, transacoes.transacao_id
+                                 Sort Method: quicksort  Memory: 25kB
+                                 Buffers: shared hit=1
+                                 ->  Seq Scan on transacoes  (cost=0.00..1.35 rows=18 width=21) (actual time=0.003..0.005 rows=18 loops=1)
+                                       Filter: ((ocorrida_em >= '2026-12-16 23:55:00-03'::timestamp with time zone) AND (ocorrida_em < '2026-12-18 00:00:00-03'::timestamp with time zone) AND (situacao = 'aprovada'::text))
+                                       Rows Removed by Filter: 2
+                                       Buffers: shared hit=1
+ Planning Time: 0.131 ms
+ Execution Time: 0.072 ms
+(24 rows)
+
+CREATE VIEW
+ transacao_id | conta_id |      ocorrida_em       |  valor  | quantidade_5min | total_5min | repeticao_rapida | concentracao_5min 
+--------------+----------+------------------------+---------+-----------------+------------+------------------+-------------------
+          303 |        3 | 2026-12-17 11:04:00-03 | 1000.00 |               3 |    3000.00 | t                | t
+(1 row)
+
+CREATE VIEW
+ transacao_id | conta_id |      ocorrida_em       |  valor  | quantidade_5min | total_5min | repeticao_rapida | concentracao_5min 
+--------------+----------+------------------------+---------+-----------------+------------+------------------+-------------------
+          102 |        1 | 2026-12-17 00:00:00-03 |  100.00 |               2 |     200.00 | t                | f
+          203 |        2 | 2026-12-17 10:05:00-03 | 1100.00 |               3 |    3000.00 | f                | t
+          302 |        3 | 2026-12-17 11:04:00-03 | 1000.00 |               3 |    3000.00 | f                | t
+          303 |        3 | 2026-12-17 11:04:00-03 | 1000.00 |               3 |    3000.00 | t                | t
+(4 rows)
+
+CREATE VIEW
+ transacao_id | conta_id |      ocorrida_em       |  valor  | quantidade_5min | total_5min | repeticao_rapida | concentracao_5min 
+--------------+----------+------------------------+---------+-----------------+------------+------------------+-------------------
+          102 |        1 | 2026-12-17 00:00:00-03 |  100.00 |               2 |     200.00 | t                | f
+          303 |        3 | 2026-12-17 11:04:00-03 | 1000.00 |               3 |    3000.00 | t                | f
+          403 |        4 | 2026-12-17 12:01:00-03 |  100.00 |               2 |     200.00 | t                | f
+(3 rows)
+
+CREATE VIEW
+CREATE VIEW
+ transacao_id | conta_id |      ocorrida_em       |  valor  | quantidade_5min | total_5min | repeticao_rapida | concentracao_5min 
+--------------+----------+------------------------+---------+-----------------+------------+------------------+-------------------
+          203 |        2 | 2026-12-17 10:05:00-03 | 1100.00 |               3 |    3000.00 | f                | t
+          302 |        3 | 2026-12-17 11:04:00-03 | 1000.00 |               3 |    3000.00 | f                | t
+          303 |        3 | 2026-12-17 11:04:00-03 | 1000.00 |               3 |    3000.00 | t                | t
+          403 |        4 | 2026-12-17 12:01:00-03 |  100.00 |               2 |     200.00 | t                | f
+(4 rows)
+
+CREATE FUNCTION
+ ep21_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/21-transacoes-suspeitas-window-functions/05-validacao.sql:38: NOTICE:  OK: massa completa de transações
+ ep21_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/21-transacoes-suspeitas-window-functions/05-validacao.sql:52: NOTICE:  OK: cinco alertas completos
+psql:/sql-da-semana/21-transacoes-suspeitas-window-functions/05-validacao.sql:88: NOTICE:  OK: indicadores versus consulta sem funções de janela
+ ep21_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/21-transacoes-suspeitas-window-functions/05-validacao.sql:90: NOTICE:  OK: contexto anterior à meia-noite
+ ep21_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/21-transacoes-suspeitas-window-functions/05-validacao.sql:92: NOTICE:  OK: limite fechado de cinco minutos
+ ep21_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/21-transacoes-suspeitas-window-functions/05-validacao.sql:94: NOTICE:  OK: um microssegundo após o limite
+ ep21_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/21-transacoes-suspeitas-window-functions/05-validacao.sql:96: NOTICE:  OK: pares simultâneos e sequência por ID
+ ep21_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/21-transacoes-suspeitas-window-functions/05-validacao.sql:98: NOTICE:  OK: cancelamento e fronteiras de 60 e 61 segundos
+ ep21_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/21-transacoes-suspeitas-window-functions/05-validacao.sql:100: NOTICE:  OK: isolamento de contas e primeira aprovação
+ ep21_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/21-transacoes-suspeitas-window-functions/05-validacao.sql:102: NOTICE:  OK: quantidade sozinha não basta
+ ep21_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/21-transacoes-suspeitas-window-functions/05-validacao.sql:104: NOTICE:  OK: limite superior exclusivo
+ ep21_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/21-transacoes-suspeitas-window-functions/05-validacao.sql:108: NOTICE:  OK: ep21_ambas
+ ep21_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/21-transacoes-suspeitas-window-functions/05-validacao.sql:112: NOTICE:  OK: ep21_menos_60
+ ep21_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/21-transacoes-suspeitas-window-functions/05-validacao.sql:116: NOTICE:  OK: ep21_limite_maior
+ ep21_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/21-transacoes-suspeitas-window-functions/05-validacao.sql:120: NOTICE:  OK: ep21_sem_contexto
+ ep21_conferir 
+---------------
+ 
+(1 row)
+
+ROLLBACK
+psql:/sql-da-semana/21-transacoes-suspeitas-window-functions/05-validacao.sql:138: NOTICE:  OK: ROLLBACK removeu os objetos do exercício
+psql:/sql-da-semana/21-transacoes-suspeitas-window-functions/05-validacao.sql:138: NOTICE:  Validação do episódio 21 concluída com sucesso (16 verificações).
+DO

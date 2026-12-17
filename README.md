@@ -16,7 +16,7 @@ Se precisar preparar o PostgreSQL antes de começar, consulte:
 
 ## Episódios disponíveis
 
-| Episódio | Assunto | Diretório | Artigo |
+| Episódio | Assunto | Laboratório | Artigo |
 |---:|---|---|---|
 | 01 | `RETURNING` | [episodios/01-returning](episodios/01-returning/) | [SQL da Semana 01](https://dfls.eti.br/posts/sql-da-semana-01-returning-postgresql/) |
 | 02 | `FILTER` | [episodios/02-filter](episodios/02-filter/) | [SQL da Semana 02](https://dfls.eti.br/posts/sql-da-semana-02-filter-postgresql/) |
@@ -25,6 +25,7 @@ Se precisar preparar o PostgreSQL antes de começar, consulte:
 | 05 | CTE com `WITH` | [episodios/05-cte](episodios/05-cte/) | [SQL da Semana 05](https://dfls.eti.br/posts/sql-da-semana-05-cte-postgresql/) |
 | 06 | Funções de janela | [episodios/06-window-functions](episodios/06-window-functions/) | [SQL da Semana 06](https://dfls.eti.br/posts/sql-da-semana-06-window-functions-postgresql/) |
 | 07 | `LATERAL` | [episodios/07-lateral](episodios/07-lateral/) | [SQL da Semana 07](https://dfls.eti.br/posts/sql-da-semana-07-lateral-postgresql/) |
+| 08 | `generate_series` | [02 — Database Initialization](https://github.com/dirleiflsilva/postgresql-reliability-lab/tree/main/labs/02-database-initialization) (outro projeto: PostgreSQL Reliability Lab) | [SQL da Semana 08](https://dfls.eti.br/posts/sql-da-semana-08-generate-series-postgresql/) |
 | 09 | `JSONB` | [episodios/09-jsonb](episodios/09-jsonb/) | [SQL da Semana 09](https://dfls.eti.br/posts/sql-da-semana-09-jsonb-postgresql/) |
 | 10 | Materialized Views | [episodios/10-materialized-views](episodios/10-materialized-views/) | [SQL da Semana 10](https://dfls.eti.br/posts/sql-da-semana-10-materialized-views-postgresql/) |
 | 11 | `FOR UPDATE` e controle de concorrência | [episodios/11-for-update](episodios/11-for-update/) | [SQL da Semana 11](https://dfls.eti.br/posts/sql-da-semana-11-for-update-controle-concorrencia/) |
@@ -37,8 +38,7 @@ Se precisar preparar o PostgreSQL antes de começar, consulte:
 | 18 | Índices GIN em JSONB | [episodios/18-indices-gin-jsonb](episodios/18-indices-gin-jsonb/) | [SQL da Semana 18](https://dfls.eti.br/posts/sql-da-semana-18-indices-gin-jsonb/) |
 | 19 | Clientes inativos com anti-join | [episodios/19-clientes-inativos-anti-join](episodios/19-clientes-inativos-anti-join/) | [SQL da Semana 19](https://dfls.eti.br/posts/sql-da-semana-19-clientes-inativos-anti-join/) |
 | 20 | Índices parciais e filtros seletivos | [episodios/20-indices-parciais-filtros-seletivos](episodios/20-indices-parciais-filtros-seletivos/) | [SQL da Semana 20](https://dfls.eti.br/posts/sql-da-semana-20-indices-parciais-filtros-seletivos/) |
-
-> **Episódio 08:** foi baseado no laboratório [02 — Database Initialization, do PostgreSQL Reliability Lab](https://github.com/dirleiflsilva/postgresql-reliability-lab/tree/main/labs/02-database-initialization). O material prático desse episódio está naquele repositório.
+| 21 | Transações suspeitas com Window Functions | [episodios/21-transacoes-suspeitas-window-functions](episodios/21-transacoes-suspeitas-window-functions/) | [SQL da Semana 21](https://dfls.eti.br/posts/sql-da-semana-21-transacoes-suspeitas-window-functions/) |
 
 ## Preparar o ambiente
 
@@ -63,7 +63,7 @@ Dentro do `psql`, siga o roteiro do `README.md` do episódio desejado. Nos epis�
 \i /sql-da-semana/05-cte/03-consultas.sql
 ```
 
-Nos episódios 17 a 20, execute os cinco arquivos de cada roteiro na mesma conexão: `01-tabelas.sql` abre uma transação e `05-validacao.sql` encerra com `ROLLBACK`, removendo os objetos do exercício. Consulte o roteiro do episódio antes de começar.
+Nos episódios 17 a 21, execute os cinco arquivos de cada roteiro na mesma conexão: `01-tabelas.sql` abre uma transação e `05-validacao.sql` encerra com `ROLLBACK`, removendo os objetos do exercício. Consulte o roteiro do episódio antes de começar.
 
 Use `\q` para sair do `psql`.
 
