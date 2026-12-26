@@ -1,0 +1,178 @@
+                                                       version
+----------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.14 (Debian 16.14-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+(1 row)
+
+BEGIN
+CREATE SCHEMA
+CREATE TABLE
+INSERT 0 9
+ANALYZE
+CREATE VIEW
+CREATE VIEW
+ filial | canal  | nivel | quantidade | faturamento
+--------+--------+-------+------------+-------------
+ 01     | loja   |     0 |          2 |      250.00
+ 01     | online |     0 |          1 |      200.00
+ 01     | NULL   |     0 |          1 |       50.00
+ 01     | NULL   |     1 |          4 |      500.00
+ 02     | loja   |     0 |          1 |      300.00
+ 02     | online |     0 |          1 |      400.00
+ 02     | NULL   |     1 |          2 |      700.00
+ NULL   | NULL   |     3 |          6 |     1200.00
+(8 rows)
+
+CREATE VIEW
+      filial      |        canal        |        tipo        | quantidade | faturamento
+------------------+---------------------+--------------------+------------+-------------
+ 01               | loja                | Detalhe            |          2 |      250.00
+ 01               | online              | Detalhe            |          1 |      200.00
+ 01               | Canal não informado | Detalhe            |          1 |       50.00
+ 01               | Todos os canais     | Subtotal da filial |          4 |      500.00
+ 02               | loja                | Detalhe            |          1 |      300.00
+ 02               | online              | Detalhe            |          1 |      400.00
+ 02               | Todos os canais     | Subtotal da filial |          2 |      700.00
+ Todas as filiais | Todos os canais     | Total geral        |          6 |     1200.00
+(8 rows)
+
+ soma_indevida_entre_niveis
+----------------------------
+                    3600.00
+(1 row)
+
+ quantidade | faturamento
+------------+-------------
+          6 |     1200.00
+(1 row)
+
+CREATE VIEW
+CREATE VIEW
+                                                             QUERY PLAN
+------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=1.45..1.46 rows=5 width=52) (actual time=0.099..0.102 rows=8 loops=1)
+   Sort Key: vendas.filial, (GROUPING(vendas.filial, vendas.canal)), vendas.canal
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=1
+   ->  MixedAggregate  (cost=0.00..1.39 rows=5 width=52) (actual time=0.060..0.072 rows=8 loops=1)
+         Hash Key: vendas.filial, vendas.canal
+         Hash Key: vendas.filial
+         Group Key: ()
+         Batches: 1  Memory Usage: 32kB
+         Buffers: shared hit=1
+         ->  Seq Scan on vendas  (cost=0.00..1.16 rows=7 width=13) (actual time=0.015..0.022 rows=6 loops=1)
+               Filter: ((emitida_em >= '2026-12-01'::date) AND (emitida_em < '2027-01-01'::date) AND (situacao = 'faturada'::text))
+               Rows Removed by Filter: 3
+               Buffers: shared hit=1
+ Planning Time: 0.254 ms
+ Execution Time: 0.170 ms
+(16 rows)
+
+CREATE VIEW
+ filial | canal  | nivel | quantidade | faturamento
+--------+--------+-------+------------+-------------
+ 01     | loja   |     0 |          2 |      250.00
+ 01     | online |     0 |          1 |      200.00
+ 01     | NULL   |     0 |          1 |       50.00
+ 02     | loja   |     0 |          1 |      300.00
+ 02     | online |     0 |          1 |      400.00
+ 01     | NULL   |     1 |          4 |      500.00
+ 02     | NULL   |     1 |          2 |      700.00
+ NULL   | loja   |     2 |          3 |      550.00
+ NULL   | online |     2 |          2 |      600.00
+ NULL   | NULL   |     2 |          1 |       50.00
+ NULL   | NULL   |     3 |          6 |     1200.00
+(11 rows)
+
+CREATE VIEW
+CREATE VIEW
+ filial | canal  | nivel | quantidade | faturamento
+--------+--------+-------+------------+-------------
+ 01     | loja   |     0 |          2 |      250.00
+ 01     | online |     0 |          1 |      200.00
+ 01     | NULL   |     0 |          1 |       50.00
+ 01     | NULL   |     1 |          4 |      500.00
+ NULL   | NULL   |     3 |          4 |      500.00
+(5 rows)
+
+CREATE VIEW
+ filial | canal | nivel | quantidade | faturamento
+--------+-------+-------+------------+-------------
+ NULL   | NULL  |     3 |          0 |        NULL
+(1 row)
+
+ quantidade | faturamento
+------------+-------------
+          0 |           0
+(1 row)
+
+CREATE FUNCTION
+ ep22_conferir
+---------------
+
+(1 row)
+
+psql:/sql-da-semana/22-agregacoes-grouping-sets/05-validacao.sql:28: NOTICE:  OK: massa completa de vendas
+psql:/sql-da-semana/22-agregacoes-grouping-sets/05-validacao.sql:32: NOTICE:  OK: cancelamento e limites do período
+ ep22_conferir
+---------------
+
+(1 row)
+
+psql:/sql-da-semana/22-agregacoes-grouping-sets/05-validacao.sql:49: NOTICE:  OK: oito linhas completas e NULL do dado
+ ep22_conferir
+---------------
+
+(1 row)
+
+psql:/sql-da-semana/22-agregacoes-grouping-sets/05-validacao.sql:66: NOTICE:  OK: rótulos distinguem canal desconhecido de subtotal
+ ep22_conferir
+---------------
+
+(1 row)
+
+psql:/sql-da-semana/22-agregacoes-grouping-sets/05-validacao.sql:75: NOTICE:  OK: equivalência com UNION ALL
+ ep22_conferir
+---------------
+
+(1 row)
+
+psql:/sql-da-semana/22-agregacoes-grouping-sets/05-validacao.sql:84: NOTICE:  OK: equivalência com ROLLUP
+ ep22_conferir
+---------------
+
+(1 row)
+
+psql:/sql-da-semana/22-agregacoes-grouping-sets/05-validacao.sql:89: NOTICE:  OK: soma indevida entre níveis e total correto
+ ep22_conferir
+---------------
+
+(1 row)
+
+psql:/sql-da-semana/22-agregacoes-grouping-sets/05-validacao.sql:104: NOTICE:  OK: exercício por canal: onze linhas completas
+ ep22_conferir
+---------------
+
+(1 row)
+
+psql:/sql-da-semana/22-agregacoes-grouping-sets/05-validacao.sql:113: NOTICE:  OK: equivalência com CUBE
+ ep22_conferir
+---------------
+
+(1 row)
+
+psql:/sql-da-semana/22-agregacoes-grouping-sets/05-validacao.sql:127: NOTICE:  OK: filtro por filial antes de agregar
+ ep22_conferir
+---------------
+
+(1 row)
+
+psql:/sql-da-semana/22-agregacoes-grouping-sets/05-validacao.sql:136: NOTICE:  OK: entrada vazia: total único com count zero e sum NULL
+ ep22_conferir
+---------------
+
+(1 row)
+
+ROLLBACK
+DO
+psql:/sql-da-semana/22-agregacoes-grouping-sets/05-validacao.sql:155: NOTICE:  OK: ROLLBACK removeu os objetos do exercício
+psql:/sql-da-semana/22-agregacoes-grouping-sets/05-validacao.sql:155: NOTICE:  Validação do episódio 22 concluída com sucesso (12 verificações).
