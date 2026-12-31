@@ -40,6 +40,7 @@ Se precisar preparar o PostgreSQL antes de começar, consulte:
 | 20 | Índices parciais e filtros seletivos | [episodios/20-indices-parciais-filtros-seletivos](episodios/20-indices-parciais-filtros-seletivos/) | [SQL da Semana 20](https://dfls.eti.br/posts/sql-da-semana-20-indices-parciais-filtros-seletivos/) |
 | 21 | Transações suspeitas com Window Functions | [episodios/21-transacoes-suspeitas-window-functions](episodios/21-transacoes-suspeitas-window-functions/) | [SQL da Semana 21](https://dfls.eti.br/posts/sql-da-semana-21-transacoes-suspeitas-window-functions/) |
 | 22 | Agregações com `GROUPING SETS` | [episodios/22-agregacoes-grouping-sets](episodios/22-agregacoes-grouping-sets/) | [SQL da Semana 22](https://dfls.eti.br/posts/sql-da-semana-22-agregacoes-grouping-sets/) |
+| 23 | Investigar inconsistência em pagamentos | [episodios/23-investigar-inconsistencia-pagamentos](episodios/23-investigar-inconsistencia-pagamentos/) | [SQL da Semana 23 (publicação prevista: 31/12/2026)](https://dfls.eti.br/posts/sql-da-semana-23-investigar-inconsistencia-pagamentos/) |
 
 ## Preparar o ambiente
 
@@ -64,7 +65,7 @@ Dentro do `psql`, siga o roteiro do `README.md` do episódio desejado. Nos epis�
 \i /sql-da-semana/05-cte/03-consultas.sql
 ```
 
-Nos episódios 17 a 22, execute os cinco arquivos de cada roteiro na mesma conexão: `01-tabelas.sql` abre uma transação e `05-validacao.sql` encerra com `ROLLBACK`, removendo os objetos do exercício. Consulte o roteiro do episódio antes de começar.
+Nos episódios 17 a 23, execute os cinco arquivos de cada roteiro na mesma conexão: `01-tabelas.sql` abre uma transação e `05-validacao.sql` encerra com `ROLLBACK`, removendo os objetos do exercício. Consulte o roteiro do episódio antes de começar.
 
 Use `\q` para sair do `psql`.
 

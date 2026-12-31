@@ -1,0 +1,164 @@
+                                                       version                                                        
+----------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.14 (Debian 16.14-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+(1 row)
+
+BEGIN
+SET
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+INSERT 0 10
+INSERT 0 14
+ANALYZE
+ANALYZE
+CREATE VIEW
+ titulo_id | valor_titulo | quantidade_pagamentos | total_pago | saldo  |             motivo             
+-----------+--------------+-----------------------+------------+--------+--------------------------------
+         2 |       200.00 |                     0 |       0.00 | 200.00 | titulo_sem_pagamento
+         3 |       300.00 |                     1 |     100.00 | 200.00 | pagamento_parcial
+         4 |       150.00 |                     1 |     200.00 | -50.00 | pagamento_a_maior
+         6 |       120.00 |                     1 |     120.00 |   0.00 | titulo_cancelado_com_pagamento
+         7 |        80.00 |                     0 |       0.00 |  80.00 | titulo_sem_pagamento
+         8 |        50.00 |                     0 |       0.00 |  50.00 | titulo_sem_pagamento
+       999 |         NULL |                     1 |      40.00 |   NULL | pagamento_sem_titulo
+(7 rows)
+
+ titulo_id | titulo_encontrado | situacao  | valor_titulo | quantidade_pagamentos | total_pago | saldo  |             motivo             
+-----------+-------------------+-----------+--------------+-----------------------+------------+--------+--------------------------------
+         1 | t                 | ativo     |       100.00 |                     1 |     100.00 |   0.00 | sem_divergencia
+         2 | t                 | ativo     |       200.00 |                     0 |       0.00 | 200.00 | titulo_sem_pagamento
+         3 | t                 | ativo     |       300.00 |                     1 |     100.00 | 200.00 | pagamento_parcial
+         4 | t                 | ativo     |       150.00 |                     1 |     200.00 | -50.00 | pagamento_a_maior
+         5 | t                 | ativo     |       100.00 |                     2 |     100.00 |   0.00 | sem_divergencia
+         6 | t                 | cancelado |       120.00 |                     1 |     120.00 |   0.00 | titulo_cancelado_com_pagamento
+         7 | t                 | ativo     |        80.00 |                     0 |       0.00 |  80.00 | titulo_sem_pagamento
+         8 | t                 | ativo     |        50.00 |                     0 |       0.00 |  50.00 | titulo_sem_pagamento
+         9 | t                 | ativo     |        75.00 |                     1 |      75.00 |   0.00 | sem_divergencia
+        10 | t                 | cancelado |       120.00 |                     0 |       0.00 | 120.00 | sem_divergencia
+       999 | f                 | NULL      |         NULL |                     1 |      40.00 |   NULL | pagamento_sem_titulo
+(11 rows)
+
+CREATE VIEW
+ titulo_id | titulo_encontrado | situacao  | valor_titulo | quantidade_pagamentos | total_pago | saldo  |             motivo             
+-----------+-------------------+-----------+--------------+-----------------------+------------+--------+--------------------------------
+         2 | t                 | ativo     |       200.00 |                     0 |       0.00 | 200.00 | titulo_sem_pagamento
+         3 | t                 | ativo     |       300.00 |                     1 |     100.00 | 200.00 | pagamento_parcial
+         4 | t                 | ativo     |       150.00 |                     1 |     200.00 | -50.00 | pagamento_a_maior
+         6 | t                 | cancelado |       120.00 |                     1 |     120.00 |   0.00 | titulo_cancelado_com_pagamento
+         7 | t                 | ativo     |        80.00 |                     0 |       0.00 |  80.00 | titulo_sem_pagamento
+         8 | t                 | ativo     |        50.00 |                     0 |       0.00 |  50.00 | titulo_sem_pagamento
+(6 rows)
+
+CREATE VIEW
+ titulo_id | titulo_encontrado | situacao  | valor_titulo | quantidade_pagamentos | total_pago | saldo  |             motivo             
+-----------+-------------------+-----------+--------------+-----------------------+------------+--------+--------------------------------
+         3 | t                 | ativo     |       300.00 |                     1 |     100.00 | 200.00 | pagamento_parcial
+         4 | t                 | ativo     |       150.00 |                     1 |     200.00 | -50.00 | pagamento_a_maior
+         6 | t                 | cancelado |       120.00 |                     1 |     120.00 |   0.00 | titulo_cancelado_com_pagamento
+         7 | t                 | ativo     |        80.00 |                     0 |       0.00 |  80.00 | titulo_sem_pagamento
+       999 | f                 | NULL      |         NULL |                     1 |      40.00 |   NULL | pagamento_sem_titulo
+(5 rows)
+
+SAVEPOINT
+UPDATE 1
+ titulo_id | titulo_encontrado | situacao  | valor_titulo | quantidade_pagamentos | total_pago | saldo  |             motivo             
+-----------+-------------------+-----------+--------------+-----------------------+------------+--------+--------------------------------
+         2 | t                 | ativo     |       200.00 |                     0 |       0.00 | 200.00 | titulo_sem_pagamento
+         3 | t                 | ativo     |       300.00 |                     1 |     100.00 | 200.00 | pagamento_parcial
+         4 | t                 | ativo     |       150.00 |                     1 |     200.00 | -50.00 | pagamento_a_maior
+         5 | t                 | ativo     |       100.00 |                     2 |      80.00 |  20.00 | pagamento_parcial
+         6 | t                 | cancelado |       120.00 |                     1 |     120.00 |   0.00 | titulo_cancelado_com_pagamento
+         7 | t                 | ativo     |        80.00 |                     0 |       0.00 |  80.00 | titulo_sem_pagamento
+         8 | t                 | ativo     |        50.00 |                     0 |       0.00 |  50.00 | titulo_sem_pagamento
+       999 | f                 | NULL      |         NULL |                     1 |      40.00 |   NULL | pagamento_sem_titulo
+(8 rows)
+
+ titulo_id | total_correto | total_incorreto 
+-----------+---------------+-----------------
+         5 |         80.00 |           40.00
+(1 row)
+
+ROLLBACK
+RELEASE
+CREATE FUNCTION
+ ep23_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/23-investigar-inconsistencia-pagamentos/05-validacao.sql:28: NOTICE:  OK: massa completa de titulos
+ ep23_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/23-investigar-inconsistencia-pagamentos/05-validacao.sql:50: NOTICE:  OK: massa completa de pagamentos
+CREATE VIEW
+psql:/sql-da-semana/23-investigar-inconsistencia-pagamentos/05-validacao.sql:72: NOTICE:  OK: onze referências e todos os indicadores
+ ep23_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/23-investigar-inconsistencia-pagamentos/05-validacao.sql:74: NOTICE:  OK: sete alertas
+ ep23_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/23-investigar-inconsistencia-pagamentos/05-validacao.sql:76: NOTICE:  OK: conservação dos oito pagamentos elegíveis e 735.00
+ ep23_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/23-investigar-inconsistencia-pagamentos/05-validacao.sql:82: NOTICE:  OK: LEFT JOIN perde somente a referência sem título
+ ep23_conferir 
+---------------
+ 
+(1 row)
+
+ ep23_conferir 
+---------------
+ 
+(1 row)
+
+SAVEPOINT
+psql:/sql-da-semana/23-investigar-inconsistencia-pagamentos/05-validacao.sql:96: NOTICE:  OK: corte inclusivo quita 2 e 8
+UPDATE 1
+psql:/sql-da-semana/23-investigar-inconsistencia-pagamentos/05-validacao.sql:109: NOTICE:  OK: pagamentos iguais são somados e geram oito alertas
+ ep23_conferir 
+---------------
+ 
+(1 row)
+
+ROLLBACK
+DELETE 14
+psql:/sql-da-semana/23-investigar-inconsistencia-pagamentos/05-validacao.sql:124: NOTICE:  OK: ausência de pagamentos preserva os dez títulos
+ ep23_conferir 
+---------------
+ 
+(1 row)
+
+DELETE 10
+psql:/sql-da-semana/23-investigar-inconsistencia-pagamentos/05-validacao.sql:127: NOTICE:  OK: ambas as tabelas vazias
+ ep23_conferir 
+---------------
+ 
+(1 row)
+
+ROLLBACK
+DELETE 10
+ ep23_conferir 
+---------------
+ 
+(1 row)
+
+psql:/sql-da-semana/23-investigar-inconsistencia-pagamentos/05-validacao.sql:141: NOTICE:  OK: ausência de títulos preserva sete referências pagas
+ROLLBACK
+RELEASE
+ROLLBACK
+psql:/sql-da-semana/23-investigar-inconsistencia-pagamentos/05-validacao.sql:158: NOTICE:  OK: ROLLBACK removeu os objetos do exercício
+psql:/sql-da-semana/23-investigar-inconsistencia-pagamentos/05-validacao.sql:158: NOTICE:  Validação do episódio 23 concluída com sucesso (12 verificações).
+DO
