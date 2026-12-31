@@ -4,7 +4,7 @@
 
 Investigar divergências entre títulos e pagamentos com agregação, `FULL JOIN` e `CASE`, entregando uma linha por referência, inclusive quando um dos lados está ausente.
 
-O laboratório acompanha o rascunho [SQL da Semana #23 — Desafio SQL: investigar inconsistência em pagamentos](https://dfls.eti.br/posts/sql-da-semana-23-investigar-inconsistencia-pagamentos/), com publicação prevista para **31/12/2026**. A massa original e sintética contém dez títulos e catorze pagamentos no schema `sql_semana_23`.
+O laboratório acompanha o artigo [SQL da Semana #23 — Desafio SQL: investigar inconsistência em pagamentos](https://dfls.eti.br/posts/sql-da-semana-23-investigar-inconsistencia-pagamentos/). A massa original e sintética contém dez títulos e catorze pagamentos no schema `sql_semana_23`.
 
 Os títulos representam a posição de fechamento de **31/12/2026**. Considere somente pagamentos confirmados em instantes **anteriores a 01/01/2027 às 00:00, UTC−03:00**, sem limite inferior. O pagamento de novembro também participa. Valores são positivos, em reais, sem juros, descontos, estornos ou conversão de moeda.
 
